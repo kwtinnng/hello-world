@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>檔案編號 1947-1979｜縫隙中的日常</title>
+  <style>
+    :root {
+      --desk: #2c2723;
+      --paper: #efe6d5;
+      --paper-light: #f6efe1;
+      --paper-dark: #e2d5bd;
+      --ink: #231f1b;
+      --muted: #5c5347;
+      --border: #9e8f77;
+      --stamp-red: #9b2626;
+      --stamp-blue: #274c5e;
+      --stamp-gold: #7d5b32;
+      --pos: #245c3e;
+      --neg: #9b2626;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 28px 16px;
+      background-color: var(--desk);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(0, 0, 0, 0.2) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      color: var(--ink);
+      font-family: "Noto Serif TC", "PMingLiU", "Songti TC", serif;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .folder-tab {
+      max-width: 740px;
+      width: 100%;
+    }
+
+    .tab-label {
+      display: inline-block;
+      background: var(--paper-dark);
+      color: var(--muted);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 18px 4px;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 4px 4px 0 0;
+      margin-left: 18px;
+      box-shadow: 0 -2px 6px rgba(0,0,0,0.18);
+    }
+
+    .container {
+      width: 100%;
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(rgba(158, 143, 119, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(158, 143, 119, 0.08) 1px, transparent 1px);
+      background-size: 100% 28px, 28px 100%;
+      border: 2px solid #8a7b63;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), inset 0 0 60px rgba(130, 110, 75, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header {
+      padding: 18px 28px;
+      border-bottom: 2px double var(--border);
+      background: rgba(226, 213, 189, 0.7);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .doc-code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+    }
+
+    .game-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sound-btn {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      background: var(--paper-light);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+
+    .sound-btn:hover {
+      background: #fff;
+    }
+
+    .round-badge {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--stamp-red);
+      border: 2px solid var(--stamp-red);
+      padding: 2px 9px;
+      letter-spacing: 0.08em;
+      transform: rotate(-1.5deg);
+      background: rgba(246, 239, 225, 0.65);
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 14px 28px;
+      background: rgba(235, 224, 203, 0.8);
+      border-bottom: 1px solid var(--border);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .stat-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .bar-bg {
+      height: 9px;
+      background: rgba(130, 115, 92, 0.25);
+      border: 1px solid rgba(92, 83, 71, 0.45);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+
+    .fill-safety { background: var(--stamp-blue); }
+    .fill-trust { background: var(--stamp-gold); }
+    .fill-truth { background: var(--stamp-red); }
+
+    main {
+      padding: 30px 32px;
+      position: relative;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .watermark-stamp {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: rgba(155, 38, 38, 0.14);
+      border: 4px solid rgba(155, 38, 38, 0.14);
+      padding: 4px 12px;
+      letter-spacing: 0.25em;
+      transform: rotate(12deg);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .era-tag {
+      display: inline-block;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--paper-dark);
+      border-left: 4px solid var(--stamp-red);
+      padding: 3px 10px;
+      margin-bottom: 12px;
+      letter-spacing: 0.06em;
+    }
+
+    h1, h2 {
+      margin: 0 0 14px 0;
+      line-height: 1.35;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 6px;
+    }
+
+    p {
+      margin: 0 0 16px 0;
+      color: #2d2823;
+    }
+
+    ul {
+      margin: 0 0 18px 0;
+      padding-left: 22px;
+    }
+
+    li { margin-bottom: 6px; }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .choice-btn {
+      text-align: left;
+      background: rgba(246, 239, 225, 0.85);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--muted);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+      color: var(--ink);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    .choice-btn:hover {
+      border-color: var(--stamp-red);
+      border-left-color: var(--stamp-red);
+      background: #fbf6ea;
+      transform: translateX(4px);
+    }
+
+    .choice-label {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .choice-hint {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .primary-btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 24px;
+      background: var(--stamp-red);
+      color: #fdfaf3;
+      border: 1px solid #6e1818;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      letter-spacing: 0.1em;
+      box-shadow: 0 3px 0 #5e1515;
+      transition: all 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      background: #7e1d1d;
+    }
+
+    .primary-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #5e1515;
+    }
+
+    .delta-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 18px 0;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .delta-tag {
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      background: var(--paper-light);
+    }
+
+    .delta-pos { color: var(--pos); border-color: var(--pos); background: rgba(36, 92, 62, 0.08); }
+    .delta-neg { color: var(--neg); border-color: var(--neg); background: rgba(155, 38, 38, 0.08); }
+
+    .note-box {
+      background: rgba(226, 213, 189, 0.6);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--stamp-gold);
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      color: #3f372e;
+      margin-top: 12px;
+    }
+
+    .history-list {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 2px double var(--border);
+    }
+
+    .history-item {
+      font-size: 0.92rem;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(158, 143, 119, 0.55);
+    }
+
+    .history-item:last-child { border-bottom: none; }
+
+    .history-meta {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.8rem;
+      color: var(--stamp-red);
+      font-weight: 700;
+    }
+
+    @media (max-width: 560px) {
+      .stats-bar { grid-template-columns: 1fr; gap: 10px; }
+      header, main, .stats-bar { padding-left: 18px; padding-right: 18px; }
+      .watermark-stamp { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="folder-tab">
+    <div class="tab-label">ARCHIVE NO. TW-1947-1979 // RESTRICTED</div>
+    <div class="container">
+      <header>
+        <div class="header-left">
+          <span class="doc-code">臺灣戒嚴時期情治監控與日常應變模擬</span>
+          <div class="game-title">縫隙中的日常</div>
+        </div>
+        <div class="header-right">
+          <button class="sound-btn" id="soundToggle" onclick="toggleSound()">音效：開</button>
+          <div class="round-badge" id="roundBadge">檔案序章</div>
+        </div>
+      </header>
+
+      <div class="stats-bar" id="statsBar" style="display: none;">
+        <div class="stat">
+          <div class="stat-label"><span>隱蔽度 (Safety)</span><span id="valSafety">70</span></div>
+          <div class="bar-bg"><div class="bar-fill fill-safety" id="barSafety"></div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label"><span>社會信任 (Trust)</span><span id="valTrust">60</span></div>
+          <div class="bar-bg"><div class="bar-fill fill-trust" id="barTrust"></div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label"><span>檔案留存 (Truth)</span><span id="valTruth">15</span></div>
+          <div class="bar-bg"><div class="bar-fill fill-truth" id="barTruth"></div></div>
+        </div>
+      </div>
+
+      <main id="app"></main>
+    </div>
+  </div>
+
+  <script>
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playClick() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(620, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(180, ctx.currentTime + 0.045);
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.055);
+    }
+
+    function playStamp() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(135, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(42, ctx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.28, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.17);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("soundToggle").textContent = soundEnabled ? "音效：開" : "音效：關";
+      if (soundEnabled) playClick();
+    }
+
+    const scenarios = [
+      {
+        era: "1947 年春・清鄉查戶口",
+        title: "深夜的敲門聲",
+        description: "鄰居曾參加二二八事件處理委員會，深夜敲響你家的後門，手裡緊緊抓著一疊名單，低聲請求你幫忙藏幾天，直到這波清鄉風頭過去。",
+        choices: [
+          {
+            label: "收留名單，並用油紙包好藏在米缸底部",
+            hint: "風險高，但能保住關鍵紀錄與鄰居的信任。",
+            effects: { safety: -15, trust: 15, truth: 25 },
+            feedback: "你接過那疊還帶著折痕的紙張。接下來半個月，每次聽見巷口傳來皮鞋聲，你的心跳都會漏一拍。",
+            historicalNote: "歷史短註：二二八事件後的「清鄉」階段，軍憲與情治單位加強戶口清查，對參與處理委員會的人員與相關文書查緝極嚴。"
+          },
+          {
+            label: "婉拒收留，但塞給對方路費與避開檢查哨的小路",
+            hint: "折衷之道，降低自宅被搜查的風險。",
+            effects: { safety: -5, trust: 10, truth: 5 },
+            feedback: "鄰居理解你的顧慮，接過路費後消失在夜色裡。幾天後，聽說他暫時避到了鄉下親戚家。",
+            historicalNote: "歷史短註：在正式體制高壓的時期，民間非正式的人情與親屬網絡，往往是唯一能提供庇護與緩衝的管道。"
+          },
+          {
+            label: "依規定向里鄰長回報有可疑人員出沒",
+            hint: "最安全，但將徹底破壞鄰里信任。",
+            effects: { safety: 15, trust: -25, truth: -10 },
+            feedback: "隔天清晨，街坊的目光明顯避開了你。雖然你保住了安穩的日子，但名單的下落再也沒人提起。",
+            historicalNote: "歷史短註：基層保甲與戶口制度在戒嚴時期被納入情報通報網，透過連坐與獎懲機制鼓勵檢舉。"
+          }
+        ]
+      },
+      {
+        era: "1951 年・郵政檢查與家書",
+        title: "被拆閱重封的信",
+        description: "在海外留學的親友寄來一封討論臺灣時局的信。你拿起信封時，立刻察覺封口膠水的氣味不對勁，邊緣還有細微的裁切重黏痕跡。",
+        choices: [
+          {
+            label: "回信改用暗語與日常瑣事夾帶訊息",
+            hint: "保留溝通管道，但仍可能被解讀與建檔。",
+            effects: { safety: -10, trust: 10, truth: 20 },
+            feedback: "你在家書裡寫滿了天氣與物價，只在幾句看似尋常的感嘆中，藏進了身邊發生的真實消息。",
+            historicalNote: "歷史短註：郵政與電信檢查是戒嚴時期資訊控管的一環，許多海外與島內書信都會被影印留存，成為日後的偵訊證據。"
+          },
+          {
+            label: "燒毀原信，回信只報平安、絕口不提時局",
+            hint: "大幅提升安全，但切斷了資訊交流。",
+            effects: { safety: 15, trust: -5, truth: -10 },
+            feedback: "火苗很快吞沒了信紙。此後你們的信件只剩下「身體安康、勿念」，像兩座隔著海互相點頭的孤島。",
+            historicalNote: "歷史短註：長期監控下，「自我審查」往往會內化為日常習慣，使人們在無形中放棄公開討論公共事務。"
+          },
+          {
+            label: "假裝沒收到，私下拿信去給同事辨認是否有人動手腳",
+            hint: "試探身邊的人，極易暴露自己。",
+            effects: { safety: -20, trust: 5, truth: 15 },
+            feedback: "同事臉色一變，立刻要你把信收起來，壓低聲音說：「這種事以後千萬別在辦公室提。」",
+            historicalNote: "歷史短註：在機關與校園普遍布建通訊員（線民）的環境中，無法確定誰在協助情治單位蒐集情報。"
+          }
+        ]
+      },
+      {
+        era: "1958 年・機關內的「安全談話」",
+        title: "人二室的茶水",
+        description: "單位裡負責忠誠考核的人員笑著找你進小房間喝茶，閒聊幾句家常後，突然順口問起：「對了，你覺得平常坐在你旁邊、愛看外文舊書的那位同事，思想怎麼樣？」",
+        choices: [
+          {
+            label: "裝作不熟，只說「平常只聊公事，不太了解」",
+            hint: "不傷人也不輕易表態的防禦姿態。",
+            effects: { safety: 5, trust: 5, truth: 0 },
+            feedback: "考核人員笑了笑，沒再追問。你喝完那杯已經涼掉的茶，走回座位時背後微微滲出冷汗。",
+            historicalNote: "歷史短註：透過定期的安全考核與約談，體制能在不直接抓人的情況下，製造同事之間的猜忌與距離感。"
+          },
+          {
+            label: "刻意誇讚對方工作認真、作息單純",
+            hint: "替同事解圍，但在連坐環境中可能波及自己。",
+            effects: { safety: -10, trust: 20, truth: 5 },
+            feedback: "考核人員點點頭，在筆記本上寫了幾筆。你不知道自己說的話，是被當成擔保，還是另一條線索。",
+            historicalNote: "歷史短註：在「連坐」與「知匪不報」的法制氛圍下，公開替他人背書往往伴隨極高的連帶風險。"
+          },
+          {
+            label: "談話結束後偷偷提醒同事小心，並幫他移走禁書",
+            hint: "高度講義氣與保留文化火種，但風險極高。",
+            effects: { safety: -20, trust: 25, truth: 20 },
+            feedback: "你們趁著下班人少，迅速把那幾本泛黃的書塞進舊報紙堆裡運出辦公大樓。從那天起，你們成了彼此最深信的人。",
+            historicalNote: "歷史短註：戒嚴時期許多被查禁的書籍與刊物，正是靠著私下傳閱與冒險轉移，才得以在民間留存下來。"
+          }
+        ]
+      },
+      {
+        era: "1965 年・地下紀錄的去留",
+        title: "裝滿舊剪報的鐵盒",
+        description: "多年來，你私下抄錄的約談日期、失蹤親友名單與剪報，已經裝滿了一個餅乾鐵盒。最近風聲傳來，這一帶即將進行新一輪的重點清查。",
+        choices: [
+          {
+            label: "把資料拆散，分別託付給三位最信得過的朋友",
+            hint: "降低單點失守風險，考驗信任網絡。",
+            effects: { safety: -10, trust: 10, truth: 25 },
+            feedback: "鐵盒被清空，但裡面的文字化整為零，散落在城市的三個角落。只要還有一處安全，記憶就不會完全消失。",
+            historicalNote: "歷史短註：分散保存與跨網絡託付，是許多黨外與民間記錄者在戒嚴時期保存史料的重要方式。"
+          },
+          {
+            label: "封蠟包好，埋進老家院子的牆角或夾層",
+            hint: "相對隱蔽，把答案交給時間。",
+            effects: { safety: 5, trust: 0, truth: 15 },
+            feedback: "你把土重新壓實，在上面擺回一盆蕨類。或許要等很久很久以後，這些紙張才會重見天日。",
+            historicalNote: "歷史短註：許多真實的日記、手稿與政治檔案，正是藏在地板下、天花板夾層或老屋牆壁裡，才跨越數十年戒嚴歲月。"
+          },
+          {
+            label: "全部投入爐中燒毀，徹底清除痕跡",
+            hint: "最大程度保護家人安全，但史料將永久滅失。",
+            effects: { safety: 20, trust: -10, truth: -30 },
+            feedback: "灰燼被風吹散在後院。家裡終於沒有任何「危險物品」了，但你感覺心裡也跟著空了一塊。",
+            historicalNote: "歷史短註：對搜查與連坐的恐懼，導致戒嚴時期有大量珍貴的民間書信與見證史料遭到自行銷毀。"
+          }
+        ]
+      },
+      {
+        era: "1979 年・節點前的監偵",
+        title: "巷口的陌生面孔",
+        description: "每逢二二八前後，住家巷口總是會多出幾個抽菸、看報紙的陌生面孔。今晚在附近有場小型的地下紀念聚會，朋友託人問你去不去。",
+        choices: [
+          {
+            label: "冒險從後巷繞道前往，帶回現場的見證紀錄",
+            hint: "直面高風險監控，留下珍貴的歷史紀錄。",
+            effects: { safety: -25, trust: 15, truth: 25 },
+            feedback: "你貼著牆邊的陰影穿過兩條防火巷，在昏暗的燈光下參加了那場沉默卻堅定的聚會，並在腦海裡記下每個人的臉。",
+            historicalNote: "歷史短註：即使在二二八事件發生數十年後，情治單位每逢敏感節點仍常針對特定對象執行預防性監偵與跟監。"
+          },
+          {
+            label: "留在屋內開燈看報，託人代為傳達心意",
+            hint: "在監控高壓下維持正常作息，無聲周旋。",
+            effects: { safety: 10, trust: 5, truth: 5 },
+            feedback: "窗簾縫隙透出穩定的燈光，巷口的人確認你今晚都在家。你的心意透過另一條路，悄悄抵達了那間小客廳。",
+            historicalNote: "歷史短註：在常態化的監控下，維持「一切如常」的表面生活，是多數人在體制縫隙中的生存策略。"
+          },
+          {
+            label: "建議取消聚會，通知所有人各自避風頭",
+            hint: "確保所有人安全，但寒蟬效應再次發揮作用。",
+            effects: { safety: 15, trust: -5, truth: -10 },
+            feedback: "那晚沒有任何事發生，也沒有人被帶走。只是大家心裡都明白，監控即使不動手，也已經達到了它的目的。",
+            historicalNote: "歷史短註：威權監控制度的核心效果之一，就是透過「隨時可能被看見」的不確定感，讓社會自行退縮。"
+          }
+        ]
+      }
+    ];
+
+    const state = {
+      phase: "intro",
+      round: 0,
+      safety: 70,
+      trust: 60,
+      truth: 15,
+      history: [],
+      lastChoice: null
+    };
+
+    const app = document.getElementById("app");
+    const statsBar = document.getElementById("statsBar");
+    const roundBadge = document.getElementById("roundBadge");
+
+    function clamp(num) {
+      return Math.max(0, Math.min(100, num));
+    }
+
+    function updateStatsUI() {
+      document.getElementById("valSafety").textContent = state.safety;
+      document.getElementById("valTrust").textContent = state.trust;
+      document.getElementById("valTruth").textContent = state.truth;
+      document.getElementById("barSafety").style.width = state.safety + "%";
+      document.getElementById("barTrust").style.width = state.trust + "%";
+      document.getElementById("barTruth").style.width = state.truth + "%";
+    }
+
+    function formatDelta(label, val) {
+      if (val === 0) return `<span class="delta-tag">${label} 0</span>`;
+      const cls = val > 0 ? "delta-pos" : "delta-neg";
+      const sign = val > 0 ? "+" : "";
+      return `<span class="delta-tag ${cls}">${label} ${sign}${val}</span>`;
+    }
+
+    function render() {
+      if (state.phase === "intro") {
+        statsBar.style.display = "none";
+        roundBadge.textContent = "檔案序章";
+        app.innerHTML = `
+          <div class="watermark-stamp">機密</div>
+          <span class="era-tag">1947 — 1979 歷史情境模擬</span>
+          <h1>縫隙中的日常</h1>
+          <p>這是一份以臺灣二二八事件後至戒嚴時期「情治監控制度」為背景的互動模擬檔案。</p>
+          <p>你只是一個普通市民，卻必須在戶口清查、郵政檢查、機關考核與連坐風險並存的環境中，走過五個關鍵年代。你的每個決定，都會在三項指標之間拉扯：</p>
+          <ul>
+            <li><strong>隱蔽度（Safety）：</strong>若歸零，你將引起情治單位注意並遭到約談與列管。</li>
+            <li><strong>社會信任（Trust）：</strong>身邊親友與同事是否願意在關鍵時刻相信並掩護你。</li>
+            <li><strong>檔案留存（Truth）：</strong>你成功記錄或傳遞下去的見證與歷史碎片。</li>
+          </ul>
+          <button class="primary-btn" onclick="startGame()">啟封檔案，開始模擬</button>
+        `;
+        return;
+      }
+
+      statsBar.style.display = "grid";
+      updateStatsUI();
+
+      if (state.phase === "playing") {
+        const s = scenarios[state.round];
+        roundBadge.textContent = `節點 ${state.round + 1} / ${scenarios.length}`;
+        app.innerHTML = `
+          <div class="watermark-stamp">閱覽中</div>
+          <span class="era-tag">${s.era}</span>
+          <h2>${s.title}</h2>
+          <p>${s.description}</p>
+          <div class="choices">
+            ${s.choices.map((c, idx) => `
+              <button class="choice-btn" onclick="choose(${idx})">
+                <div class="choice-label">${c.label}</div>
+                <div class="choice-hint">${c.hint}</div>
+              </button>
+            `).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      if (state.phase === "feedback") {
+        const s = scenarios[state.round];
+        const c = state.lastChoice;
+        const isOver = state.safety <= 0 || state.round >= scenarios.length - 1;
+        roundBadge.textContent = `節點 ${state.round + 1}・存查`;
+        app.innerHTML = `
+          <div class="watermark-stamp">已存查</div>
+          <span class="era-tag">${s.era}</span>
+          <h2>${s.title}</h2>
+          <p><strong>你的處置：</strong>${c.label}</p>
+          <div class="delta-list">
+            ${formatDelta("隱蔽度", c.effects.safety)}
+            ${formatDelta("社會信任", c.effects.trust)}
+            ${formatDelta("檔案留存", c.effects.truth)}
+          </div>
+          <p>${c.feedback}</p>
+          <div class="note-box">${c.historicalNote}</div>
+          <button class="primary-btn" onclick="nextStep()">
+            ${isOver ? "查看結案報告" : "調閱下一個節點"}
+          </button>
+        `;
+        return;
+      }
+
+      if (state.phase === "ending") {
+        roundBadge.textContent = "已解密";
+        let endTitle = "";
+        let endDesc = "";
+
+        if (state.safety <= 0) {
+          endTitle = "結局一：遭到約談與列管";
+          endDesc = "你的隱蔽度歸零了。在長期的情治監控與資訊累積下，你最終還是收到了那張沒有寫明詳細事由的約談通知。檔案袋上寫上了你的名字，往後數十年，你的日常都將被記錄在某個代號之下。";
+        } else if (state.truth >= 70) {
+          endTitle = "結局二：時代的沉默記錄者";
+          endDesc = "你在無數次高壓與猜忌中熬了過來，並成功在體制的縫隙裡保存了大量關鍵的見證與紀錄。多年後，當政治檔案逐步解密、真相得以被討論時，你留下的碎片成為拼湊歷史不可或缺的一塊。";
+        } else if (state.trust >= 75) {
+          endTitle = "結局三：風雨中的微光";
+          endDesc = "雖然你未必保存了最多的書面檔案，但在最讓人懷疑彼此的年代裡，你始終守住了人與人之間的信任。正是這份互信與照應，讓身邊的許多人得以一起撐過漫長的戒嚴歲月。";
+        } else {
+          endTitle = "結局四：低調求生的日常";
+          endDesc = "你既沒有被帶走，也沒有成為傳奇。像當時絕大多數的普通人一樣，你在沉默、謹慎與自我審查之間取得平衡，平安地走過了那個高度監控的年代。";
+        }
+
+        app.innerHTML = `
+          <div class="watermark-stamp">結案</div>
+          <span class="era-tag">模擬結束・結案報告</span>
+          <h2>${endTitle}</h2>
+          <p>${endDesc}</p>
+          <div class="history-list">
+            <h3 style="margin:0 0 8px 0; font-size:1rem;">檔案歷程回顧</h3>
+            ${state.history.map((h, i) => `
+              <div class="history-item">
+                <div class="history-meta">${i + 1}. ${h.era}｜${h.title}</div>
+                <div>${h.choiceLabel}</div>
+              </div>
+            `).join("")}
+          </div>
+          <button class="primary-btn" onclick="resetGame()">重新調閱檔案</button>
+        `;
+      }
+    }
+
+    function startGame() {
+      playStamp();
+      state.phase = "playing";
+      render();
+    }
+
+    function choose(idx) {
+      playStamp();
+      const s = scenarios[state.round];
+      const c = s.choices[idx];
+      state.safety = clamp(state.safety + c.effects.safety);
+      state.trust = clamp(state.trust + c.effects.trust);
+      state.truth = clamp(state.truth + c.effects.truth);
+      state.lastChoice = c;
+      state.history.push({ era: s.era, title: s.title, choiceLabel: c.label });
+      state.phase = "feedback";
+      render();
+    }
+
+    function nextStep() {
+      playClick();
+      if (state.safety <= 0 || state.round >= scenarios.length - 1) {
+        state.phase = "ending";
+      } else {
+        state.round += 1;
+        state.phase = "playing";
+      }
+      render();
+    }
+
+    function resetGame() {
+      playClick();
+      state.phase = "intro";
+      state.round = 0;
+      state.safety = 70;
+      state.trust = 60;
+      state.truth = 15;
+      state.history = [];
+      state.lastChoice = null;
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
